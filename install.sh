@@ -37,9 +37,10 @@ if [ -d "$CONF" ] && [ ! -f "$CONF/.mpv-infused" ]; then
 fi
 
 say "Installing config and scripts into $CONF"
-mkdir -p "$CONF/scripts" "$CONF/script-opts" "$CONF/bin"
+mkdir -p "$CONF/scripts" "$CONF/script-opts" "$CONF/bin" "$CONF/shaders"
 cp "$REPO/config/mpv.conf" "$REPO/config/input.conf" "$CONF/"
 cp "$REPO"/config/scripts/*.lua "$CONF/scripts/"
+cp "$REPO"/config/shaders/* "$CONF/shaders/"
 cp "$REPO/config/script-opts/context_menu.conf" "$CONF/script-opts/"
 if [ ! -f "$CONF/script-opts/opensubtitles.conf" ]; then
     cp "$REPO/config/script-opts/opensubtitles.conf.example" "$CONF/script-opts/opensubtitles.conf"

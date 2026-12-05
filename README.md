@@ -7,11 +7,12 @@ Everything is plain mpv config and Lua scripts on top of Homebrew's mpv, so `bre
 ## Features
 
 - **Dolby Vision, including Profile 5, with hardware decoding.** Recent mpv already renders Dolby Vision through its `gpu-next` renderer (libplacebo over Vulkan/MoltenVK); this config pins that renderer and adds VideoToolbox hardware decoding, which mpv leaves off by default and which makes 4K HEVC far lighter on battery. Profile 5 files (common in Disney+ `DV` releases) look green/purple in many players; here they render correctly.
+- **High-quality shaders with a permanent tier.** ArtCNN luma upscaling and CfL chroma reconstruction (from [classicjazz/mpv-config](https://github.com/classicjazz/mpv-config)), chosen automatically for the source resolution. <kbd>Ctrl</kbd>+<kbd>1</kbd> cycles full → lite → off, <kbd>Ctrl</kbd>+<kbd>0</kbd> turns them off immediately, and <kbd>Ctrl</kbd>+<kbd>9</kbd> toggles a low-power mode that also disables interpolation and debanding. Choices are saved and applied to every file you open.
 - **Automatic subtitles.** English tracks are picked automatically. When a file has none, subtitles are fetched from OpenSubtitles, matched by file hash first, then by title and season/episode. They're saved next to the video as `name.en.srt`, so the next play is instant.
 - **Skip Recap / Intro / Credits.** When a chapter with one of those names starts, a prompt appears; press <kbd>Enter</kbd> to jump past it. It uses the chapter markers already embedded in most streaming releases.
 - **Right-click menu.** Play/pause, fullscreen, subtitle track picker, **Search Subtitles Online**, audio track, next chapter, float on top.
 - **Binge-friendly playback.** Resumes where you left off, queues the other videos in the folder so the next episode plays on, and stays on the last frame instead of closing. External audio tracks next to the video (`Episode.hi.m4a`) are loaded too, and the volume goes up to 250%.
-- **Window memory.** The window never opens larger than 75% of the screen, and reopens at the size and position you last used.
+- **Window memory.** The window reopens at the size and position you last used.
 - **Finder integration.** Builds a small `/Applications/mpv.app` launcher, so mpv appears in **Open With** and can be set as the default player.
 - **Resilient downloads.** Optional proxy for OpenSubtitles traffic, retries on flaky connections, and a check that rejects anything that isn't really a subtitle file (such as a network block page).
 
